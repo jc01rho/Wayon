@@ -205,6 +205,7 @@ jobs:
       with:
         name: process_replay_diff.txt
         path: selfdrive/test/process_replay/diff.txt
+        retention-days: 7
     - name: Upload reference logs
       if: false # TODO: move this to github instead of azure
       run: |
@@ -266,6 +267,7 @@ jobs:
         with:
           name: raylib-report-${{ inputs.run_number || '1' }}-${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && 'master' || github.event.number }}
           path: selfdrive/ui/tests/test_ui/raylib_report/screenshots
+          retention-days: 7
 
   create_mici_raylib_ui_report:
     name: Create mici raylib UI Report
@@ -292,3 +294,4 @@ jobs:
         with:
           name: mici-raylib-report-${{ inputs.run_number || '1' }}-${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && 'master' || github.event.number }}
           path: selfdrive/ui/tests/diff/report
+          retention-days: 7
